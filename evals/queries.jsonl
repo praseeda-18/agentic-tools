@@ -1,0 +1,32 @@
+{"q":"Send an invoice for $50 to jane@example.com","gold":["invoices_create","invoices_send"]}
+{"q":"Bill my client 200 dollars for consulting","gold":["invoices_create"]}
+{"q":"Remind the customer who hasn't paid their invoice","gold":["invoices_remind"]}
+{"q":"Cancel invoice INV2-ABCD","gold":["invoices_cancel"]}
+{"q":"Which invoices are still unpaid?","gold":["invoices_search_invoices","invoices_list"]}
+{"q":"Make a QR code so they can pay the invoice","gold":["generate_qr_code"]}
+{"q":"Show me my invoice templates","gold":["templates_list"]}
+{"q":"I got paid by bank transfer, mark the invoice as paid","gold":["invoices_payments"]}
+{"q":"What was my total sales volume last month?","gold":["sales_summary","transactions__search_get"]}
+{"q":"How much money is in my account right now?","gold":["balances_get"]}
+{"q":"Show transactions between 1 and 15 November","gold":["transactions__search_get"]}
+{"q":"Is there a dispute open from user_123?","gold":["find_disputes","disputes_list"]}
+{"q":"Show me the details of dispute PP-D-1001","gold":["disputes_get"]}
+{"q":"Upload proof of delivery for the chargeback","gold":["provide_evidence"]}
+{"q":"Just accept the buyer's claim","gold":["accept_claim"]}
+{"q":"Reply to the buyer on the dispute","gold":["send_message"]}
+{"q":"Escalate the dispute to PayPal","gold":["escalate"]}
+{"q":"Refund the customer for that payment","gold":["captures_refund","invoices_refunds"]}
+{"q":"Has my refund gone through?","gold":["refunds_get"]}
+{"q":"Capture the authorized payment","gold":["authorizations_capture"]}
+{"q":"Release the hold on the customer's card","gold":["authorizations_void"]}
+{"q":"Create a checkout order for 30 USD","gold":["orders_create"]}
+{"q":"Pay 5 freelancers at once","gold":["payouts_post"]}
+{"q":"Did the payout batch go through?","gold":["payouts_get"]}
+{"q":"Set up a monthly membership plan","gold":["plans_create"]}
+{"q":"Pause a subscriber's subscription","gold":["subscriptions_suspend"]}
+{"q":"Stop billing this subscriber permanently","gold":["subscriptions_cancel"]}
+{"q":"Add a new product to my catalog","gold":["products_create"]}
+{"q":"Add the courier tracking number to the order","gold":["orders_track_create","trackers_post","trackers_batch_post"]}
+{"q":"Notify my server when a payment completes","gold":["webhooks_post"]}
+{"q":"List my webhooks","gold":["webhooks_list"]}
+{"q":"Delete the customer's saved card","gold":["payment_tokens_delete"]}

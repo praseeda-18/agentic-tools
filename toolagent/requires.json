@@ -1,0 +1,9 @@
+{
+  "paypal__invoicing__invoices_send": ["paypal__invoicing__invoices_create"],
+  "paypal__invoicing__invoices_remind": ["paypal__invoicing__invoices_search_invoices"],
+  "paypal__invoicing__invoices_cancel": ["paypal__invoicing__invoices_search_invoices"],
+  "paypal__customer_disputes__disputes_get": ["paypal__customer_disputes__disputes_list"],
+  "paypal__customer_disputes__disputes_accept_claim": ["paypal__customer_disputes__disputes_get"],
+  "paypal__customer_disputes__disputes_provide_evidence": ["paypal__customer_disputes__disputes_get"],
+  "paypal__billing_subscriptions__subscriptions_create": ["paypal__billing_subscriptions__plans_list"]
+}

@@ -1,0 +1,3 @@
+{"info":{"name":"sample"},"item":[{"name":"Invoices","item":[
+ {"name":"Send invoice","request":{"method":"POST","url":{"raw":"{{base_url}}/v2/invoicing/invoices/:invoice_id/send"},
+  "body":{"mode":"raw","raw":"{\"send_to_invoicer\": true, \"subject\": \"Hi\"}"}}}]}]}

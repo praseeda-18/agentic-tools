@@ -1,0 +1,6 @@
+langgraph>=1.0,<2
+anthropic>=0.80,<3
+langsmith>=0.4,<1
+jsonschema>=4.20
+numpy>=1.26
+pytest>=8
