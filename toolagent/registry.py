@@ -111,7 +111,7 @@ def compact_schema(schema: dict, depth: int = 0) -> dict:
 
 
 def load_openapi(path: str | Path, service: str) -> list[ToolSpec]:
-    doc = json.loads(Path(path).read_text())
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
     domain = re.sub(r"_v\d+$", "", Path(path).stem)
     tools = []
     for route, item in doc.get("paths", {}).items():
@@ -153,7 +153,7 @@ def load_openapi(path: str | Path, service: str) -> list[ToolSpec]:
 
 def load_postman(path: str | Path, service: str) -> list[ToolSpec]:
     """Postman v2.1. Schemas are inferred from example bodies, so they are weaker than OpenAPI."""
-    doc = json.loads(Path(path).read_text())
+    doc = json.loads(Path(path).read_text(encoding="utf-8"))
     tools: list[ToolSpec] = []
 
     def infer(value):

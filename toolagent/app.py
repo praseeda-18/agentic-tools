@@ -13,8 +13,8 @@ from .retrieval import tool_index
 from .state import Store
 
 ROOT = Path(__file__).resolve().parent.parent
-ENRICHMENT = json.loads((Path(__file__).parent / "enrichment.json").read_text())
-REQUIRES = json.loads((Path(__file__).parent / "requires.json").read_text())
+ENRICHMENT = json.loads((Path(__file__).parent / "enrichment.json").read_text(encoding="utf-8"))
+REQUIRES = json.loads((Path(__file__).parent / "requires.json").read_text(encoding="utf-8"))
 
 
 class App:

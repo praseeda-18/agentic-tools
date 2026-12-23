@@ -7,7 +7,7 @@ from toolagent.app import ENRICHMENT, ROOT, SPECS
 from toolagent.registry import Registry, load_openapi
 from toolagent.retrieval import tool_index
 
-cases = [json.loads(l) for l in (ROOT / "evals/queries.jsonl").read_text().splitlines()]
+cases = [json.loads(l) for l in (ROOT / "evals/queries.jsonl").read_text(encoding="utf-8").splitlines()]
 scale = []
 for service in ("stripe", "github"):
     f = ROOT / f"data/scale/{service}.json"

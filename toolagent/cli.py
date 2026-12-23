@@ -9,8 +9,9 @@ from langgraph.types import Command
 
 from .app import App
 from .backends import PayPalSandbox
+from .env import load_env
 from .graph import build_graph
-from .llm import AnthropicLLM, ScriptedLLM
+from .llm import ScriptedLLM, make_llm
 
 DEMO = ["Send an invoice for $50 to jane@example.com", "What was my total sales volume last month?",
         "Is there a dispute open from user_123?", "What tools are available for managing invoices?",
@@ -34,7 +35,8 @@ def main():
     p.add_argument("--demo", action="store_true", help="run the sample requests, auto-approving")
     p.add_argument("--sandbox", action="store_true", help="call the PayPal sandbox")
     args = p.parse_args()
-    app = App(ScriptedLLM() if args.offline else AnthropicLLM(),
+    load_env()
+    app = App(ScriptedLLM() if args.offline else make_llm(),
               backend=PayPalSandbox() if args.sandbox else None, db="agent.db")
     graph = build_graph(app)
     config = {"configurable": {"thread_id": uuid.uuid4().hex}}

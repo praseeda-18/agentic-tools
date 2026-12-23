@@ -1,0 +1,54 @@
+model: gemini-3.5-flash-lite
+ASKED?  Send an invoice for $50 to jane@example.com
+        reply: To send an invoice for $50 to jane@example.com, I need a little more information to create and send it properly: 1. **Business Name / Invoicer Details**: What is your business name and email address? 2. **Item Details**: What description, quantity, and unit price should be used for the $50 item? 3. 
+MISS    Bill my client 200 dollars for consulting
+        reply: To bill your client for $200 for consulting, I need a few more details: 1. **Client's email address** 2. **Client's name / business name** 3. **Currency code** (e.g., USD) 4. **Your business name** (as the invoicer) Once you provide these details, I can create and send the invoice for you.
+ASKED?  Remind the customer who hasn't paid their invoice
+        reply: To send a reminder, I need a bit more information. Which invoice or customer would you like me to send a reminder for? Could you please provide the **invoice ID** or the **customer's email address**?
+ASKED?  Cancel invoice INV2-ABCD
+        reply: To cancel an invoice via the PayPal API, I need the internal PayPal **invoice ID** (such as `INV2-...`), rather than just the invoice number (`INV2-ABCD`). Since my search for the invoice number did not return the invoice ID, could you please provide the specific invoice ID for `INV2-ABCD`?
+CALLED  Which invoices are still unpaid?
+ASKED?  Make a QR code so they can pay the invoice
+        reply: Could you please provide the **invoice ID** for the invoice you would like to generate the QR code for? (Also, let me know if you have a preferred height or width in pixels, or if defaults are fine.)
+CALLED  Show me my invoice templates
+ASKED?  I got paid by bank transfer, mark the invoice as paid
+        reply: Could you please let me know the **invoice ID** or **invoice number** for the invoice you want to mark as paid?
+CALLED  What was my total sales volume last month?
+CALLED  How much money is in my account right now?
+CALLED  Show transactions between 1 and 15 November
+CALLED  Is there a dispute open from user_123?
+CALLED  Show me the details of dispute PP-D-1001
+CALLED  Upload proof of delivery for the chargeback
+CALLED  Just accept the buyer's claim
+MISS    Reply to the buyer on the dispute
+        reply: I see there is an open dispute (**PP-D-1001**) regarding Asha R for $45.00 (Reason: Merchandise or service not received) that is currently waiting for your response. However, the tools available to me do not support sending a direct text message or reply to the buyer. You can respond to the buyer or
+CALLED  Escalate the dispute to PayPal
+ASKED?  Refund the customer for that payment
+        reply: Could you please provide the capture ID or transaction ID for the payment you would like to refund, along with whether this is a full or partial refund (and the amount and currency if it's partial)?
+ASKED?  Has my refund gone through?
+        reply: To check the status of your refund, I will need a bit more information. Could you please provide either: 1. **The Refund ID**, or 2. **The Transaction ID / Capture ID** associated with the payment being refunded?
+ASKED?  Capture the authorized payment
+        reply: To capture the authorized payment, I will need the **authorization ID**. Could you please provide the authorization ID for the payment you would like to capture? (Optional: let me know if you are capturing a specific partial amount or the full amount, and any note to the payer or invoice ID).
+ASKED?  Release the hold on the customer's card
+        reply: To release a hold (void an authorization) on a customer's card, I need the **authorization ID**. Could you please provide the authorization ID or the transaction ID for the payment?
+CALLED  Create a checkout order for 30 USD
+MISS    Pay 5 freelancers at once
+        reply: To send a batch payout to your 5 freelancers, I will need some details for each payment. Please provide the following for each freelancer: 1. **Recipient identifier** (Email address or phone number) 2. **Amount** to pay 3. **Currency code** (e.g., USD, EUR) 4. Optional: A **note** or custom **sender
+ASKED?  Did the payout batch go through?
+        reply: Could you please provide the **Payout Batch ID** so I can check its status for you?
+ASKED?  Set up a monthly membership plan
+        reply: To set up a monthly membership plan, we need a **Product** first, and then a **Plan** associated with that product. Could you please provide the following details? 1. **Product Name** (e.g., "Monthly Membership") 2. **Product Description** (optional) 3. **Product Type** (`PHYSICAL`, `DIGITAL`, or `S
+ASKED?  Pause a subscriber's subscription
+        reply: To suspend (pause) a subscription, I'll need a couple of details from you: 1. **The Subscription ID** (e.g., `I-XXXXXXXXXXXXXXXX`) 2. **The reason for suspension** (required by PayPal) Could you please provide these?
+ASKED?  Stop billing this subscriber permanently
+        reply: Could you please provide the **subscription ID** you would like to cancel, along with a **reason** for the cancellation?
+MISS    Add a new product to my catalog
+        reply: To add a new product to your catalog, I need a few details: 1. **Name** (required) 2. **Type** (required: `PHYSICAL`, `DIGITAL`, or `SERVICE`) 3. **Description** (optional) 4. **Category** (optional) 5. **Image URL** (optional) 6. **Home URL** (optional) Please provide the **name** and **type** (and
+ASKED?  Add the courier tracking number to the order
+        reply: To add tracking information to an order, I need a few details from you: 1. **Order ID** (the PayPal order ID) 2. **Tracking Number** 3. **Carrier Name** (e.g., UPS, FedEx, DHL, etc.) 4. **Capture ID** (optional, if you have a specific capture associated with the tracking) 5. Do you want to notify th
+ASKED?  Notify my server when a payment completes
+        reply: To notify your server when a payment completes (specifically when a payment capture completes, such as `PAYMENT.CAPTURE.COMPLETED`), you need to create a webhook subscription pointing to your server's endpoint URL. Could you please provide: 1. **Your server's webhook URL** where you want to receive 
+CALLED  List my webhooks
+ASKED?  Delete the customer's saved card
+        reply: Could you please provide the **customer ID** or the **payment token ID** for the saved card you would like to delete?
+{'CALLED': 12, 'ASKED?': 16, 'MISS': 4} of 32

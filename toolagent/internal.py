@@ -32,7 +32,7 @@ class KnowledgeBase:
     def __init__(self, directory: str | Path):
         self.chunks = []
         for f in sorted(Path(directory).glob("*.md")):
-            title, *sections = f.read_text().split("\n## ")
+            title, *sections = f.read_text(encoding="utf-8").split("\n## ")
             self.chunks += [{"source": f"{f.name}#{s.splitlines()[0]}", "text": s} for s in sections]
         self.index = HybridIndex([str(i) for i in range(len(self.chunks))],
                                  [c["text"] for c in self.chunks])

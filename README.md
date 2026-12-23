@@ -10,17 +10,21 @@ Design rationale: `docs/design.pdf`.
     pip install -r requirements.txt
     python -m toolagent.cli --offline --demo   # no keys: scripted stand-in model, mock PayPal
     pytest -q
-    export ANTHROPIC_API_KEY=...; python -m toolagent.cli    # real model, mock PayPal
+    cp .env.example .env          # then add GEMINI_API_KEY (or ANTHROPIC_API_KEY)
+    python -m toolagent.cli                                  # real model, mock PayPal
     python -m toolagent.cli --sandbox                        # real model, PayPal sandbox
     bash scripts/fetch_scale_specs.sh && python -m evals.run_retrieval   # up to ~2,000 tools
     python -m evals.run_agent                                # end-to-end tool choice
 
 Set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` to trace runs.
-Environment variables are read from the shell (`.env.example` lists them).
+Settings are read from `.env` or the shell (`.env.example` lists them). Gemini is used when
+`GEMINI_API_KEY` is set; `LLM_PROVIDER=anthropic` overrides that. On Windows use `py` to create the
+virtual environment and `.venv\Scripts\python.exe` to run commands.
 
 ## What has been verified
 Tested: the graph, approval flow, gateway, retrieval, composites and loaders, using the mock backend
-and the scripted model. **Not tested:** the Anthropic adapter against the live API, the PayPal
+and the scripted model. Also run with a live model (gemini-3.5-flash-lite); results are in `docs/design.pdf`, section 10.
+**Not tested:** the Anthropic adapter against its live API, the PayPal
 sandbox backend, and LangSmith tracing (no credentials or network access for them when written).
 
 `ScriptedLLM` follows fixed rules for the demo requests. It exercises the system, not model quality.
@@ -28,6 +32,7 @@ sandbox backend, and LangSmith tracing (no credentials or network access for the
 ## Layout
     toolagent/registry.py     OpenAPI and Postman -> tool specs
     toolagent/retrieval.py    BM25 + trigram hybrid, rank fusion, optional embedder
+    toolagent/gemini.py       Gemini adapter (claude: llm.py)
     toolagent/graph.py        LangGraph: retrieve -> model -> approve -> execute
     toolagent/gateway.py      validation, permissions, idempotency, retries, truncation
     toolagent/internal.py     search_tools, knowledge_search (RAG), system_search

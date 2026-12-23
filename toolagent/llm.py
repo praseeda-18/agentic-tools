@@ -25,6 +25,15 @@ class AnthropicLLM:
         return [b.model_dump(exclude_none=True) for b in resp.content]
 
 
+def make_llm():
+    """LLM_PROVIDER=gemini|anthropic, else whichever API key is present."""
+    provider = os.getenv("LLM_PROVIDER") or ("gemini" if os.getenv("GEMINI_API_KEY") else "anthropic")
+    if provider == "gemini":
+        from .gemini import GeminiLLM
+        return GeminiLLM()
+    return AnthropicLLM()
+
+
 def use(name, **args):
     return [{"type": "tool_use", "id": "toolu_" + uuid.uuid4().hex[:12], "name": name, "input": args}]
 
